@@ -140,6 +140,11 @@
         const patients = JSON.parse(localStorage.getItem("patients")) || [];
 
         const patientSelect = document.getElementById("patient");
+        // Получаем тело таблицы рецептов
+const prescriptionsTable = document.getElementById("prescriptionsTable");
+
+// Получаем ранее сохранённые рецепты
+let prescriptions = JSON.parse(localStorage.getItem("prescriptions")) || [];
 
         // Заполняем список пациентов
         patients.forEach(patient => {
