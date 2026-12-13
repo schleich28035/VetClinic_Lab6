@@ -352,6 +352,47 @@ searchInput.addEventListener("input", function() {
     // Отображаем найденных пациентов
     displayPatients(filteredPatients);
 });
+    // Обрабатываем клики по таблице пациентов
+tableBody.addEventListener("click", function(event) {
+
+    // Проверяем, была ли нажата кнопка удаления
+    const deleteButton = event.target.closest(".delete-patient");
+
+    // Если нажали не на кнопку удаления, прекращаем выполнение
+    if (!deleteButton) {
+        return;
+    }
+
+    // Получаем ID пациента из кнопки
+    const patientId = deleteButton.dataset.id;
+
+    // Находим индекс пациента в массиве
+    const patientIndex = patients.findIndex(patient =>
+        String(patient.id) === patientId
+    );
+
+    // Если пациент не найден, прекращаем выполнение
+    if (patientIndex === -1) {
+        return;
+    }
+
+    // Удаляем пациента из массива
+    patients.splice(patientIndex, 1);
+
+    // Сохраняем обновлённый массив в localStorage
+    localStorage.setItem("patients", JSON.stringify(patients));
+
+    // Учитываем текст, который пользователь ввёл в поиск
+    const searchText = searchInput.value.toLowerCase().trim();
+
+    // Формируем список пациентов с учётом поиска
+    const filteredPatients = patients.filter(patient =>
+        patient.name.toLowerCase().includes(searchText)
+    );
+
+    // Обновляем таблицу
+    displayPatients(filteredPatients);
+});
 </script>
 <script>
     // Получаем сохранённые записи на приём
