@@ -113,29 +113,33 @@ table {
         <p>Добро пожаловать в систему управления ветеринарной клиникой!</p>
     </section>
 
-    <section id="patients">
+    
+<section id="patients">
     <h2>Пациенты</h2>
 
     <p>Список зарегистрированных животных клиники.</p>
 
+    <label for="patientSearch">Поиск пациента по кличке:</label>
+    <input
+        type="text"
+        id="patientSearch"
+        placeholder="Введите кличку животного..."
+    >
+
     <table>
         <tr>
-        <th>ID</th>
-        <th>Кличка</th>
-        <th>Вид животного</th>
-        <th>Порода</th>
-        <th>Владелец</th>
-    </tr>
+            <th>ID</th>
+            <th>Кличка</th>
+            <th>Вид животного</th>
+            <th>Порода</th>
+            <th>Владелец</th>
+            <th>Действие</th>
+        </tr>
 
-    <tbody id="patientsTable">
-    </tbody>
+        <tbody id="patientsTable">
+        </tbody>
     </table>
 </section>
-
-    <section id="registration">
-        <h2>Регистрация пациента</h2>
-        <p>Добавление нового клиента и его животного.</p>
-    </section>
 
     <section id="appointments">
     <h2>Приёмы</h2>
@@ -145,7 +149,7 @@ table {
 </p>
 
     <table>
-        <table>
+        
     <tr>
         <th>ID</th>
         <th>Дата</th>
@@ -157,7 +161,7 @@ table {
 
     <tbody id="appointmentsTable">
     </tbody>
-</table>
+
     </table>
 
 </section>
@@ -251,7 +255,7 @@ table {
     <a href="prescription.html">Оформить новый рецепт</a>
 </p>
     <table>
-       <table>
+       
     <tr>
         <th>ID</th>
         <th>Пациент</th>
@@ -263,26 +267,35 @@ table {
 
     <tbody id="prescriptionsTable">
     </tbody>
-</table>
+
     </table>
 
     </section>
 <script>
     // Получаем список зарегистрированных пациентов
-    const patients = JSON.parse(localStorage.getItem("patients")) || [];
+const patients = JSON.parse(localStorage.getItem("patients")) || [];
 
-    // Находим тело таблицы
-    const tableBody = document.getElementById("patientsTable");
+// Находим тело таблицы
+const tableBody = document.getElementById("patientsTable");
 
-    // Переводим значения видов животных на русский язык
-    const animalTypes = {
-        dog: "Собака",
-        cat: "Кошка",
-        other: "Другое"
-    };
+// Находим поле поиска
+const searchInput = document.getElementById("patientSearch");
 
-    // Перебираем всех сохранённых пациентов
-    patients.forEach((patient, index) => {
+// Переводим значения видов животных на русский язык
+const animalTypes = {
+    dog: "Собака",
+    cat: "Кошка",
+    other: "Другое"
+};
+
+// Функция отображения пациентов
+function displayPatients(patientList) {
+
+    // Очищаем таблицу перед заполнением
+    tableBody.innerHTML = "";
+
+    // Перебираем пациентов
+    patientList.forEach((patient, index) => {
 
         // Создаём новую строку таблицы
         const row = document.createElement("tr");
@@ -303,9 +316,42 @@ table {
             row.appendChild(cell);
         });
 
+        // Создаём ячейку для кнопки удаления
+        const actionCell = document.createElement("td");
+
+        // Создаём кнопку удаления
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Удалить";
+        deleteButton.classList.add("delete-patient");
+        deleteButton.dataset.id = patient.id;
+
+        // Добавляем кнопку в ячейку
+        actionCell.appendChild(deleteButton);
+
+        // Добавляем ячейку в строку
+        row.appendChild(actionCell);
+
         // Добавляем строку в таблицу
         tableBody.appendChild(row);
-    });
+}
+
+// Первоначально отображаем всех пациентов
+displayPatients(patients);
+
+// Обрабатываем ввод текста в поле поиска
+searchInput.addEventListener("input", function() {
+
+    // Получаем введённый текст
+    const searchText = searchInput.value.toLowerCase().trim();
+
+    // Отбираем пациентов по кличке
+    const filteredPatients = patients.filter(patient =>
+        patient.name.toLowerCase().includes(searchText)
+    );
+
+    // Отображаем найденных пациентов
+    displayPatients(filteredPatients);
+});
 </script>
 <script>
     // Получаем сохранённые записи на приём
