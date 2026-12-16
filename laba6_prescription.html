@@ -155,6 +155,56 @@ let prescriptions = JSON.parse(localStorage.getItem("prescriptions")) || [];
 
             patientSelect.appendChild(option);
         });
+        // Функция отображения сохранённых рецептов
+function displayPrescriptions(prescriptionList) {
+
+    // Очищаем таблицу перед заполнением
+    prescriptionsTable.innerHTML = "";
+
+    // Перебираем все рецепты
+    prescriptionList.forEach(prescription => {
+
+        // Создаём новую строку таблицы
+        const row = document.createElement("tr");
+
+        // Формируем данные для столбцов
+        const values = [
+            prescription.patientName,
+            prescription.doctor,
+            prescription.medicine,
+            prescription.dosage,
+            prescription.duration
+        ];
+
+        // Создаём ячейки и добавляем их в строку
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        // Создаём ячейку для кнопки удаления
+        const actionCell = document.createElement("td");
+
+        // Создаём кнопку удаления
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Удалить";
+        deleteButton.classList.add("delete-prescription");
+        deleteButton.dataset.id = prescription.id;
+
+        // Добавляем кнопку в ячейку
+        actionCell.appendChild(deleteButton);
+
+        // Добавляем ячейку в строку
+        row.appendChild(actionCell);
+
+        // Добавляем строку в таблицу
+        prescriptionsTable.appendChild(row);
+    });
+}
+
+// Первоначально отображаем все рецепты
+displayPrescriptions(prescriptions);
 
         const form = document.getElementById("prescriptionForm");
 
