@@ -146,6 +146,54 @@ let appointments = JSON.parse(
 
 // Находим тело таблицы записей
 const appointmentsTable = document.getElementById("appointmentsTable");
+        // Функция отображения записей на приём
+function displayAppointments(appointmentList) {
+
+    // Очищаем таблицу перед заполнением
+    appointmentsTable.innerHTML = "";
+
+    // Перебираем все записи
+    appointmentList.forEach(appointment => {
+
+        // Создаём новую строку таблицы
+        const row = document.createElement("tr");
+
+        // Подготавливаем данные для столбцов
+        const values = [
+            appointment.patientName,
+            appointment.date,
+            appointment.time,
+            appointment.doctor,
+            appointment.reason
+        ];
+
+        // Создаём ячейки таблицы
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        // Создаём ячейку для кнопки удаления
+        const actionCell = document.createElement("td");
+
+        // Создаём кнопку удаления
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Удалить";
+        deleteButton.classList.add("delete-appointment");
+        deleteButton.dataset.id = appointment.id;
+
+        // Добавляем кнопку в строку
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
+
+        // Добавляем строку в таблицу
+        appointmentsTable.appendChild(row);
+    });
+}
+
+// Первоначально отображаем все сохранённые записи
+displayAppointments(appointments);
         // Находим выпадающий список
         const patientSelect = document.getElementById("patient");
 
