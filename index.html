@@ -433,38 +433,92 @@ tableBody.addEventListener("click", function(event) {
 </script>
 <script>
     // Получаем сохранённые рецепты
-    const prescriptions = JSON.parse(
+    let prescriptions = JSON.parse(
         localStorage.getItem("prescriptions")
     ) || [];
 
     // Находим таблицу рецептов
     const prescriptionsTable = document.getElementById("prescriptionsTable");
 
-    // Перебираем все рецепты
-    prescriptions.forEach((prescription, index) => {
+    // Функция отображения рецептов
+    function displayPrescriptions(prescriptionList) {
 
-        // Создаём новую строку
-        const row = document.createElement("tr");
+        // Очищаем таблицу перед заполнением
+        prescriptionsTable.innerHTML = "";
 
-        // Подготавливаем данные для столбцов
-        const values = [
-            index + 1,
-            prescription.patientName,
-            prescription.doctor,
-            prescription.medicine,
-            prescription.dosage,
-            prescription.duration
-        ];
+        // Перебираем все рецепты
+        prescriptionList.forEach((prescription, index) => {
 
-        // Создаём ячейки таблицы
-        values.forEach(value => {
-            const cell = document.createElement("td");
-            cell.textContent = value;
-            row.appendChild(cell);
+            // Создаём новую строку
+            const row = document.createElement("tr");
+
+            // Подготавливаем данные для столбцов
+            const values = [
+                index + 1,
+                prescription.patientName,
+                prescription.doctor,
+                prescription.medicine,
+                prescription.dosage,
+                prescription.duration
+            ];
+
+            // Создаём ячейки таблицы
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            // Создаём ячейку для кнопки удаления
+            const actionCell = document.createElement("td");
+
+            // Создаём кнопку удаления
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Удалить";
+            deleteButton.classList.add("delete-prescription");
+            deleteButton.dataset.id = prescription.id;
+
+            actionCell.appendChild(deleteButton);
+            row.appendChild(actionCell);
+
+            // Добавляем строку в таблицу
+            prescriptionsTable.appendChild(row);
         });
+    }
 
-        // Добавляем строку в таблицу
-        prescriptionsTable.appendChild(row);
+    // Первоначально отображаем все рецепты
+    displayPrescriptions(prescriptions);
+
+    // Обрабатываем клики по таблице рецептов
+    prescriptionsTable.addEventListener("click", function(event) {
+
+        const deleteButton = event.target.closest(".delete-prescription");
+
+        if (!deleteButton) {
+            return;
+        }
+
+        const prescriptionId = deleteButton.dataset.id;
+
+        const prescriptionIndex = prescriptions.findIndex(prescription =>
+            String(prescription.id) === prescriptionId
+        );
+
+        if (prescriptionIndex === -1) {
+            return;
+        }
+
+        // Удаляем рецепт
+        prescriptions.splice(prescriptionIndex, 1);
+
+        // Сохраняем обновлённый список
+        localStorage.setItem(
+            "prescriptions",
+            JSON.stringify(prescriptions)
+        );
+
+        // Обновляем таблицу
+        displayPrescriptions(prescriptions);
     });
 </script>
 </body>
