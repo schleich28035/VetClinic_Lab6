@@ -234,24 +234,58 @@ displayAppointments(appointments);
                 reason: document.getElementById("reason").value
             };
 
-            // Получаем существующие записи
-            let appointments = JSON.parse(
-                localStorage.getItem("appointments")
-            ) || [];
-
-            // Добавляем новую запись
-            appointments.push(appointment);
-
+            // Добавляем новую запись в общий массив
+appointments.push(appointment);
+            
             // Сохраняем записи
             localStorage.setItem(
                 "appointments",
                 JSON.stringify(appointments)
             );
-
+            
+// Обновляем таблицу записей
+displayAppointments(appointments);
+            
             alert("Пациент успешно записан на приём!");
 
             form.reset();
         });
+        // Обрабатываем клики по таблице записей
+appointmentsTable.addEventListener("click", function(event) {
+
+    // Проверяем, была ли нажата кнопка удаления
+    const deleteButton = event.target.closest(".delete-appointment");
+
+    // Если нажали не на кнопку удаления, прекращаем обработку
+    if (!deleteButton) {
+        return;
+    }
+
+    // Получаем ID записи
+    const appointmentId = deleteButton.dataset.id;
+
+    // Находим индекс записи в массиве
+    const appointmentIndex = appointments.findIndex(appointment =>
+        String(appointment.id) === appointmentId
+    );
+
+    // Если запись не найдена, прекращаем обработку
+    if (appointmentIndex === -1) {
+        return;
+    }
+
+    // Удаляем запись из массива
+    appointments.splice(appointmentIndex, 1);
+
+    // Сохраняем обновлённый список
+    localStorage.setItem(
+        "appointments",
+        JSON.stringify(appointments)
+    );
+
+    // Обновляем таблицу
+    displayAppointments(appointments);
+});
     </script>
 
 </body>
