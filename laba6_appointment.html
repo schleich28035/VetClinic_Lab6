@@ -139,7 +139,13 @@
     <script>
         // Получаем список зарегистрированных пациентов
         const patients = JSON.parse(localStorage.getItem("patients")) || [];
+// Получаем ранее сохранённые записи на приём
+let appointments = JSON.parse(
+    localStorage.getItem("appointments")
+) || [];
 
+// Находим тело таблицы записей
+const appointmentsTable = document.getElementById("appointmentsTable");
         // Находим выпадающий список
         const patientSelect = document.getElementById("patient");
 
