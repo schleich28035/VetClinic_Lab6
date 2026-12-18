@@ -118,7 +118,24 @@
 
         </form>
     </section>
+<section>
+    <h2>Запланированные приёмы</h2>
 
+    <table>
+        <thead>
+            <tr>
+                <th>Пациент</th>
+                <th>Дата</th>
+                <th>Время</th>
+                <th>Врач</th>
+                <th>Причина посещения</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+
+        <tbody id="appointmentsTable"></tbody>
+    </table>
+</section>
     <script>
         // Получаем список зарегистрированных пациентов
         const patients = JSON.parse(localStorage.getItem("patients")) || [];
