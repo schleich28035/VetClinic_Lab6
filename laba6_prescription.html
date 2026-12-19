@@ -246,6 +246,40 @@ displayPrescriptions(prescriptions);
 
             form.reset();
         });
+        // Обрабатываем клики по таблице рецептов
+prescriptionsTable.addEventListener("click", function(event) {
+
+    // Проверяем, нажали ли на кнопку удаления
+    const deleteButton = event.target.closest(".delete-prescription");
+
+    if (!deleteButton) {
+        return;
+    }
+
+    // Получаем ID рецепта
+    const prescriptionId = deleteButton.dataset.id;
+
+    // Находим рецепт в массиве
+    const prescriptionIndex = prescriptions.findIndex(prescription =>
+        String(prescription.id) === prescriptionId
+    );
+
+    if (prescriptionIndex === -1) {
+        return;
+    }
+
+    // Удаляем рецепт
+    prescriptions.splice(prescriptionIndex, 1);
+
+    // Сохраняем обновлённый список
+    localStorage.setItem(
+        "prescriptions",
+        JSON.stringify(prescriptions)
+    );
+
+    // Обновляем таблицу
+    displayPrescriptions(prescriptions);
+});
     </script>
 
 </body>
