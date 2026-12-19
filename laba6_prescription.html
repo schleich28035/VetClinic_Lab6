@@ -231,10 +231,7 @@ displayPrescriptions(prescriptions);
                 duration: document.getElementById("duration").value
             };
 
-            // Получаем ранее сохранённые рецепты
-            let prescriptions = JSON.parse(
-                localStorage.getItem("prescriptions")
-            ) || [];
+            
 
             // Добавляем новый рецепт
             prescriptions.push(prescription);
